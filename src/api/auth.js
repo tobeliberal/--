@@ -1,0 +1,37 @@
+import request from './request'
+
+// 登录
+export const login = (data) => {
+  return request({
+    url: '/auth/login',
+    method: 'post',
+    data
+  })
+}
+
+// 登出
+export const logout = () => {
+  return request({
+    url: '/auth/logout',
+    method: 'post'
+  })
+}
+
+// 获取用户信息
+export const getUserInfo = () => {
+  return request({
+    url: '/auth/info',
+    method: 'get'
+  })
+}
+
+// 刷新token
+export const refreshToken = (refreshToken) => {
+  return request({
+    url: '/auth/refresh',
+    method: 'post',
+    data: {
+      refreshToken
+    }
+  })
+}
